@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" id="metaTheme" content="#f4efe4">
-<meta name="description" content="Notaku — aplikasi catatan offline. Semua data tersimpan di perangkatmu, tanpa unggah, tanpa akun.">
+<meta name="description" content="Nulist — aplikasi catatan offline. Semua data tersimpan di perangkatmu, tanpa unggah, tanpa akun.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Notaku — Catatan Offline</title>
+<title>Nulist — Catatan Offline</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd35e'/%3E%3Cstop offset='1' stop-color='%23f2a007'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10 6h44a4 4 0 0 1 4 4v32L42 58H10a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z' fill='url(%23g)'/%3E%3Cpath d='M42 58V46a4 4 0 0 1 4-4h12z' fill='%23c97f04'/%3E%3Crect x='16' y='18' width='30' height='4' rx='2' fill='%23241a00'/%3E%3Crect x='16' y='28' width='24' height='4' rx='2' fill='%23241a00' opacity='.7'/%3E%3Crect x='16' y='38' width='18' height='4' rx='2' fill='%23241a00' opacity='.45'/%3E%3C/svg%3E">
-<link rel="manifest" href='data:application/manifest+json,{"name":"Notaku — Catatan Offline","short_name":"Notaku","display":"standalone","start_url":".","background_color":"%23f4efe4","theme_color":"%23f4efe4","lang":"id","icons":[{"src":"data:image/svg+xml,%253Csvg xmlns=%2527http://www.w3.org/2000/svg%2527 viewBox=%25270 0 64 64%2527%253E%253Cpath d=%2527M10 6h44a4 4 0 0 1 4 4v32L42 58H10a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z%2527 fill=%2527%2523f2b90d%2527/%253E%253Cpath d=%2527M42 58V46a4 4 0 0 1 4-4h12z%2527 fill=%2527%2523c97f04%2527/%253E%253C/svg%253E","sizes":"any","type":"image/svg+xml","purpose":"any"}]}'>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Nulist — Catatan Offline","short_name":"Nulist","display":"standalone","start_url":".","background_color":"%23f4efe4","theme_color":"%23f4efe4","lang":"id","icons":[{"src":"data:image/svg+xml,%253Csvg xmlns=%2527http://www.w3.org/2000/svg%2527 viewBox=%25270 0 64 64%2527%253E%253Cpath d=%2527M10 6h44a4 4 0 0 1 4 4v32L42 58H10a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z%2527 fill=%2527%2523f2b90d%2527/%253E%253Cpath d=%2527M42 58V46a4 4 0 0 1 4-4h12z%2527 fill=%2527%2523c97f04%2527/%253E%253C/svg%253E","sizes":"any","type":"image/svg+xml","purpose":"any"}]}'>
 <style>
-/* ============ NOTAKU · Material kertas hangat ============ */
+/* ============ NULIST · Material kertas hangat ============ */
 *{margin:0;padding:0;box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 :root{
@@ -81,7 +81,7 @@ input,textarea{font-family:var(--font);color:inherit}
 .text-btn:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .text-btn.danger{color:var(--danger)}
 .text-btn.danger:hover{background:color-mix(in srgb,var(--danger) 12%,transparent)}
-.filled-btn{height:38px;padding:0 18px;border-radius:99px;font-size:13.5px;font-weight:600;background:linear-gradient(140deg,#ffd35e,#f2a007);color:#241a00;display:inline-flex;align-items:center;gap:8px;box-shadow:0 2px 8px var(--shadow);transition:transform .12s,box-shadow .15s}
+.filled-btn{height:38px;padding:0 18px;border-radius:99px;font-size:13.5px;font-weight:600;background:linear-gradient(140deg,#ffd35e,#f2a007);color:#241a00;display:inline-flex;align-items:center;gap:8px;box-shadow:0 2px 8px var(--shadow);transition:transform .12s,box-shadow .15s;text-decoration:none}
 .filled-btn:hover{transform:translateY(-1px);box-shadow:0 4px 14px var(--shadow)}
 .filled-btn:active{transform:scale(.97)}
 .filled-btn.danger{background:var(--danger-btn);color:var(--danger-btn-ink)}
@@ -339,7 +339,7 @@ body.has-editor .snackbar,body.has-profile .snackbar{bottom:calc(84px + var(--sa
 .pat-tile span{position:absolute;left:0;right:0;bottom:0;font-size:9px;font-weight:700;text-align:center;padding:2px;background:color-mix(in srgb,var(--surface) 82%,transparent);color:var(--ink2)}
 .pat-tile.on{box-shadow:0 0 0 2px var(--accent);border-color:transparent}
 
-/* ============ EDITOR & HALAMAN PROFIL ============ */
+/* ============ EDITOR & PROFIL ============ */
 #editorLayer,#profileLayer{position:fixed;inset:0;z-index:50}
 .editor-scrim{position:absolute;inset:0;background:var(--scrim);animation:fadeIn .2s both}
 .editor-card,.profile-card{position:absolute;inset:0;display:flex;flex-direction:column;box-shadow:0 24px 80px var(--shadow);animation:edInMobile .26s cubic-bezier(.2,.8,.2,1) both;transition:background-color .25s,color .25s}
@@ -391,8 +391,6 @@ body.has-editor .snackbar,body.has-profile .snackbar{bottom:calc(84px + var(--sa
 .ed-status.flash{animation:stFlash .5s}
 @keyframes stFlash{30%{opacity:1;transform:scale(1.05)}}
 .ed-status .ic{width:13px;height:13px}
-
-/* ---- halaman personalisasi ---- */
 .profile-card{background:var(--surface);color:var(--ink)}
 .pf-top{display:flex;align-items:center;gap:4px;padding:10px 12px 8px;border-bottom:1px solid var(--outline);flex:none}
 .pf-top .ttl{font-size:17px;font-weight:700}
@@ -442,8 +440,6 @@ body.has-editor .snackbar,body.has-profile .snackbar{bottom:calc(84px + var(--sa
 .pf-credit-btn>.ic{color:var(--ink2)}
 .pf-reset{margin:18px 22px 0}
 .pf-ver{text-align:center;font-size:10.5px;color:var(--ink2);padding:18px 0 4px}
-
-/* avatar sheet */
 .av-preview{display:flex;align-items:center;gap:13px;padding:6px 12px 12px}
 .av-preview .who b{font-size:14px;display:block}
 .av-preview .who span{font-size:11px;color:var(--ink2)}
@@ -462,7 +458,7 @@ body.has-editor .snackbar,body.has-profile .snackbar{bottom:calc(84px + var(--sa
 .av-photo .btns{display:flex;gap:8px;width:100%}
 .av-photo .btns button{flex:1;justify-content:center}
 
-/* credits */
+/* ============ CREDITS & DONASI ============ */
 .cr-hero{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;margin:-4px -4px 14px;position:relative;overflow:hidden;
   background:linear-gradient(130deg,color-mix(in srgb,var(--accent) 30%,var(--surface)),color-mix(in srgb,#12a594 18%,var(--surface)) 55%,color-mix(in srgb,#e93d82 16%,var(--surface)))}
 .cr-hero::before{content:"";position:absolute;inset:0;opacity:.12;
@@ -477,14 +473,37 @@ body.has-editor .snackbar,body.has-profile .snackbar{bottom:calc(84px + var(--sa
 .cr-pop{position:absolute;left:50%;top:50%;font-size:12px;pointer-events:none;animation:crPop .8s ease-out forwards}
 @keyframes crPop{from{opacity:1;transform:translate(-50%,-50%) scale(.6)}to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.3)}}
 .cr-line{font-size:13px;color:var(--ink2);line-height:1.6;margin-bottom:14px}
+.cr-creator{background:var(--surface2);border:1px solid var(--outline);border-radius:16px;padding:14px;margin-bottom:12px}
+.cr-creator .head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.cr-creator .head .uava{box-shadow:0 3px 10px var(--shadow)}
+.cr-creator .head b{font-size:15px;display:block}
+.cr-creator .head span{font-size:11px;color:var(--ink2)}
+.cr-link{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;font-size:12px;font-weight:600;color:var(--info);text-decoration:none;background:color-mix(in srgb,var(--info) 7%,transparent);border:1px solid color-mix(in srgb,var(--info) 16%,transparent);margin-top:7px;transition:background .15s;overflow-wrap:anywhere}
+.cr-link:hover{background:color-mix(in srgb,var(--info) 13%,transparent)}
+.cr-link .ic{flex:none}
+.cr-link .go{margin-left:auto;opacity:.6;flex:none}
 .cr-list{display:flex;flex-direction:column;gap:4px}
 .cr-row{display:flex;align-items:flex-start;gap:12px;padding:9px 10px;border-radius:12px;background:var(--surface2);border:1px solid var(--outline)}
 .cr-row .ic{margin-top:1px;color:var(--accent-text)}
 .cr-row b{font-size:12.5px;display:block}
 .cr-row span{font-size:11px;color:var(--ink2);line-height:1.45}
+.cr-support{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:13px 14px;border-radius:16px;text-align:left;background:linear-gradient(135deg,#ffd35e,#f2870d);color:#241a00;box-shadow:0 4px 16px var(--shadow);transition:transform .12s,box-shadow .15s}
+.cr-support:hover{transform:translateY(-1px);box-shadow:0 8px 22px var(--shadow)}
+.cr-support .cup{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;flex:none}
+.cr-support .tt{flex:1;min-width:0}
+.cr-support .tt b{display:block;font-size:13.5px}
+.cr-support .tt span{font-size:11px;opacity:.8}
 .cr-foot{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink2);margin-top:14px;font-style:italic}
+.dn-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0 14px}
+.dn-cup{width:72px;height:72px;border-radius:24px;background:linear-gradient(140deg,#ffd35e,#f2870d);color:#241a00;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px var(--shadow);animation:spBob 2.6s ease-in-out infinite}
+.dn-hero b{font-size:16px;margin-top:13px}
+.dn-hero p{font-size:12.5px;color:var(--ink2);line-height:1.55;margin-top:5px;max-width:300px}
+.dn-link{display:flex;align-items:center;gap:10px;padding:13px 15px;border-radius:14px;background:var(--surface2);border:1.5px dashed var(--outline2);font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--accent-text);text-decoration:none;overflow-wrap:anywhere;transition:border-color .15s,background .15s;user-select:text;-webkit-user-select:text}
+.dn-link:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.dn-link .go{margin-left:auto;flex:none;opacity:.6}
+.dn-note{font-size:10.5px;color:var(--ink2);line-height:1.55;margin-top:10px;text-align:center}
 
-/* ============ SPLASH SCREEN ============ */
+/* ============ SPLASH ============ */
 #splash{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;transition:opacity .5s ease,transform .5s ease}
 #splash::before{content:"";position:absolute;inset:0;opacity:var(--grain-o);
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E")}
@@ -541,10 +560,10 @@ body.has-editor .snackbar,body.has-profile .snackbar{bottom:calc(84px + var(--sa
 </style>
 </head>
 <body>
-<noscript><div style="padding:40px;text-align:center;font-family:sans-serif">Notaku membutuhkan JavaScript untuk berjalan.</div></noscript>
+<noscript><div style="padding:40px;text-align:center;font-family:sans-serif">Nulist membutuhkan JavaScript untuk berjalan.</div></noscript>
 
 <!-- ============ SPLASH + LOADING ============ -->
-<div id="splash" aria-label="Memuat Notaku">
+<div id="splash" aria-label="Memuat Nulist">
   <div class="sp-float f1"></div><div class="sp-float f2"></div><div class="sp-float f3"></div><div class="sp-float f4"></div>
   <div class="sp-core">
     <div class="sp-logo">
@@ -557,13 +576,13 @@ body.has-editor .snackbar,body.has-profile .snackbar{bottom:calc(84px + var(--sa
         <line class="ln l3" x1="17" y1="40" x2="33" y2="40" stroke="#241a00" stroke-width="4" stroke-linecap="round" opacity=".45"/>
       </svg>
     </div>
-    <div class="sp-word"><span style="--i:0" class="acc">N</span><span style="--i:1">o</span><span style="--i:2">t</span><span style="--i:3">a</span><span style="--i:4">k</span><span style="--i:5">u</span></div>
+    <div class="sp-word"><span style="--i:0" class="acc">N</span><span style="--i:1">u</span><span style="--i:2">l</span><span style="--i:3">i</span><span style="--i:4">s</span><span style="--i:5">t</span></div>
     <div class="sp-tag">Catatan offline milikmu</div>
     <div class="sp-prog"><div class="sp-track"><i id="spBar"></i></div><span id="spPct">0%</span></div>
     <div class="sp-step" id="spStep">Menyalakan mesin catatan…</div>
     <div class="sp-greet" id="spGreet"></div>
   </div>
-  <div class="sp-foot"><span data-ic="shield" data-sz="14"></span>v1.0.0 · 100% offline · tanpa unggah</div>
+  <div class="sp-foot"><span data-ic="shield" data-sz="14"></span>v1.1.0 · 100% offline · tanpa unggah</div>
 </div>
 
 <div id="app">
@@ -629,7 +648,7 @@ body.has-editor .snackbar,body.has-profile .snackbar{bottom:calc(84px + var(--sa
 <aside id="drawer" aria-label="Menu navigasi">
   <div class="dw-head">
     <svg width="38" height="38" viewBox="0 0 64 64"><defs><linearGradient id="dlg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd35e"/><stop offset="1" stop-color="#f2a007"/></linearGradient></defs><path d="M10 6h44a4 4 0 0 1 4 4v32L42 58H10a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="url(#dlg1)"/><path d="M42 58V46a4 4 0 0 1 4-4h12z" fill="#c97f04"/><rect x="16" y="18" width="30" height="4" rx="2" fill="#241a00"/><rect x="16" y="28" width="24" height="4" rx="2" fill="#241a00" opacity=".7"/><rect x="16" y="38" width="18" height="4" rx="2" fill="#241a00" opacity=".45"/></svg>
-    <div><div class="nm">Notaku</div><div class="sub">Catatan offline · perangkat ini</div></div>
+    <div><div class="nm">Nulist</div><div class="sub">Catatan offline · perangkat ini</div></div>
   </div>
   <button class="dw-profile" id="dwProfile" data-ripple aria-label="Buka personalisasi profil">
     <span id="dwProfAva"></span>
@@ -649,7 +668,7 @@ body.has-editor .snackbar,body.has-profile .snackbar{bottom:calc(84px + var(--sa
     <div class="storage-card">
       <div class="t"><span data-ic="storage" data-sz="18"></span>Penyimpanan perangkat</div>
       <div class="st-line"><span class="st-dot warn" id="stDot"></span><span id="stStatus">Memeriksa…</span></div>
-      <div class="st-line">Folder otomatis <span class="st-path" id="stPath">/Notaku/catatan</span></div>
+      <div class="st-line">Folder otomatis <span class="st-path" id="stPath">/Nulist/catatan</span></div>
       <div class="st-bar"><i id="stBar" style="width:4%"></i></div>
       <div class="st-nums" id="stNums">—</div>
       <div class="st-btns">
@@ -667,8 +686,9 @@ body.has-editor .snackbar,body.has-profile .snackbar{bottom:calc(84px + var(--sa
     </div>
     <button class="dw-row hidden" id="btnInstall" data-ripple style="margin-top:8px"><span data-ic="install"></span><span class="nm">Pasang sebagai aplikasi</span></button>
     <button class="dw-row" id="btnAbout" data-ripple><span data-ic="heart"></span><span class="nm">Tentang & Kredit</span></button>
+    <button class="dw-row" id="btnSupport" data-ripple><span data-ic="coffee"></span><span class="nm">Dukung Kreator ☕</span></button>
   </div>
-  <div class="dw-foot"><span data-ic="shield" data-sz="15"></span><span>Semua data tersimpan lokal di perangkat ini — tanpa unggahan, tanpa pelacakan.<br>Notaku v1.0.0</span></div>
+  <div class="dw-foot"><span data-ic="shield" data-sz="15"></span><span>Semua data tersimpan lokal di perangkat ini — tanpa unggahan, tanpa pelacakan.<br>Nulist v1.1.0 · karya Hisefas</span></div>
 </aside>
 
 <div id="popupLayer"></div>
@@ -700,7 +720,7 @@ body.has-editor .snackbar,body.has-profile .snackbar{bottom:calc(84px + var(--sa
   </div>
 </div>
 
-<!-- ============ HALAMAN PERSONALISASI ============ -->
+<!-- ============ PERSONALISASI ============ -->
 <div id="profileLayer" class="hidden" role="dialog" aria-modal="true" aria-label="Personalisasi profil">
   <div id="pfScrim" class="editor-scrim"></div>
   <div class="profile-card">
@@ -725,7 +745,6 @@ body.has-editor .snackbar,body.has-profile .snackbar{bottom:calc(84px + var(--sa
           <span class="pf-chip" id="pfNotesChip"></span>
         </div>
       </div>
-
       <div class="pf-sec">
         <div class="pf-sec-t"><span data-ic="person" data-sz="14"></span>IDENTITAS</div>
         <div class="pf-field">
@@ -742,7 +761,6 @@ body.has-editor .snackbar,body.has-profile .snackbar{bottom:calc(84px + var(--sa
           <input class="fld" id="inpBio" maxlength="90" placeholder="mis. Penikmat kopi & catatan malam">
         </div>
       </div>
-
       <div class="pf-sec">
         <div class="pf-sec-t"><span data-ic="bulb" data-sz="14"></span>RUANG KERJAMU</div>
         <div class="pf-stats">
@@ -753,7 +771,6 @@ body.has-editor .snackbar,body.has-profile .snackbar{bottom:calc(84px + var(--sa
         </div>
         <div class="st-line" style="margin-top:11px"><span class="st-dot ok"></span><span id="pfStorageLine">Penyimpanan perangkat aktif</span></div>
       </div>
-
       <div class="pf-sec">
         <div class="pf-sec-t"><span data-ic="storage" data-sz="14"></span>DATA & CADANGAN OFFLINE</div>
         <div class="pf-data">
@@ -765,18 +782,16 @@ body.has-editor .snackbar,body.has-profile .snackbar{bottom:calc(84px + var(--sa
           <div class="note">Cadangan berupa satu file JSON (catatan, folder, tag, tema, dan profil) yang disimpan langsung ke perangkatmu. Tidak ada server, tidak ada unggahan.</div>
         </div>
       </div>
-
       <div class="pf-sec">
         <div class="pf-sec-t"><span data-ic="heart" data-sz="14"></span>TENTANG APLIKASI</div>
         <button class="pf-credit-btn" id="pfCredits" data-ripple>
           <span class="hb"><span data-ic="heart" data-sz="19"></span></span>
-          <span class="tt"><b>Tentang & Kredit</b><span>Siapa & apa yang membuat Notaku hidup</span></span>
+          <span class="tt"><b>Tentang & Kredit</b><span>Kreator, teknologi & dukungan untuk Nulist</span></span>
           <span data-ic="chevRight" data-sz="19"></span>
         </button>
       </div>
-
       <div class="pf-reset"><button class="text-btn danger" id="pfReset" data-ripple><span data-ic="reset" data-sz="15"></span>Reset personalisasi ke bawaan</button></div>
-      <div class="pf-ver">Notaku v1.0.0 · profil tersimpan offline di perangkat ini</div>
+      <div class="pf-ver">Nulist v1.1.0 · profil tersimpan offline di perangkat ini</div>
     </div>
   </div>
 </div>
@@ -855,7 +870,9 @@ heart:'<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3
 star:'<path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>',
 coffee:'<path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/>',
 smile:'<path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>',
-reset:'<path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>'
+reset:'<path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>',
+linkedin:'<path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>',
+openInNew:'<path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/>'
 };
 const I=(n,s=22)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${ICONS[n]||''}</svg>`;
 
@@ -887,8 +904,18 @@ function relFull(ts){const d=new Date(ts),n=new Date();const t=timeFmt.format(d)
   return fullFmt.format(d)+' '+t;}
 const fmtBytes=b=>b>1073741824?NF.format(b/1073741824)+' GB':b>1048576?NF.format(b/1048576)+' MB':NF.format(b/1024)+' KB';
 const reducedMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function copyText(t){
+ try{await navigator.clipboard.writeText(t);snack('Tautan disalin ✓');return}catch(e){}
+ try{const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;opacity:0;left:0;top:0';
+   document.body.appendChild(ta);ta.focus();ta.select();
+   const ok=document.execCommand('copy');ta.remove();
+   snack(ok?'Tautan disalin ✓':'Ketuk tautan untuk membuka / salin manual');
+ }catch(e){snack('Ketuk tautan untuk membuka / salin manual')}}
 
 /* ================= KONSTAN ================= */
+const APP_VERSION='1.1.0';
+const SUPPORT_URL='https://saweria.co/hisefas';
+const CREATOR={name:'Hisefas',linkedin:'https://linkedin.com/in/septianfajarsetiawan/',linkedinLabel:'linkedin.com/in/septianfajarsetiawan',email:'hisefas@gmail.com'};
 const NOTE_COLORS=[
  {id:'default',name:'Kertas',l:'#fffdf6',d:'#211d12'},
  {id:'coral',name:'Merah',l:'#f28b82',d:'#77172e'},
@@ -930,7 +957,7 @@ const S=()=>state.settings;
 const P=()=>state.profile;
 const ui={view:'notes',search:'',sel:new Set(),editing:null,editingNew:false,profileOpen:false,fabOpen:false,drawerOpen:false,
  overlay:null,savedRange:null,suppressClick:false,popping:false,deferredInstall:null,
- storage:{opfs:null,idb:false,used:0,quota:0},dirty:new Set(),snackTimer:0,opfsChain:Promise.resolve(),storageWarned:false};
+ storage:{opfs:null,idb:false,used:0,quota:0},dirty:new Set(),snackTimer:0,opfsChain:Promise.resolve(),storageWarned:false,legacyOpfsCleaned:false,migrated:false};
 const statsCache=new Map();
 const getNote=id=>state.notes.find(n=>n.id===id);
 const getFolder=id=>state.folders.find(f=>f.id===id);
@@ -955,11 +982,12 @@ function sanitizeProfile(p){
    emoji:AV_EMOJIS.includes(a.emoji)?a.emoji:'✍️',photo},
   createdAt:+p.createdAt||d.createdAt,updatedAt:+p.updatedAt||d.updatedAt};}
 
-/* ================= PENYIMPANAN ================= */
-const LS_KEY='notaku-state-v1';
+/* ================= PENYIMPANAN (dengan migrasi Notaku → Nulist) ================= */
+const LS_KEY='nulist-state-v1';
+const LEGACY_LS='notaku-state-v1';
 let idb=null;
 function idbOpen(){return new Promise(res=>{try{
- const rq=indexedDB.open('notaku-db',1);
+ const rq=indexedDB.open('nulist-db',1);
  rq.onupgradeneeded=()=>rq.result.createObjectStore('kv');
  rq.onsuccess=()=>{idb=rq.result;ui.storage.idb=true;res(true)};
  rq.onerror=()=>res(false);rq.onblocked=()=>res(false);
@@ -970,10 +998,25 @@ function idbGet(k){return new Promise(res=>{if(!idb)return res(null);try{
 function idbSet(k,v){return new Promise(res=>{if(!idb)return res();try{
  const tx=idb.transaction('kv','readwrite');tx.objectStore('kv').put(v,k);
  tx.oncomplete=()=>res();tx.onerror=()=>res();}catch(e){res()}})}
+function legacyIdbGet(){return new Promise(res=>{try{
+ const rq=indexedDB.open('notaku-db',1);
+ rq.onupgradeneeded=()=>rq.result.createObjectStore('kv');
+ rq.onsuccess=()=>{const db=rq.result;
+   try{const g=db.transaction('kv').objectStore('kv').get('state');
+     g.onsuccess=()=>{db.close();res(g.result||null)};
+     g.onerror=()=>{db.close();res(null)};
+   }catch(e){db.close();res(null)}};
+ rq.onerror=()=>res(null);rq.onblocked=()=>res(null);
+}catch(e){res(null)}})}
 async function loadState(){
  await idbOpen();
  let s=await idbGet('state');
  if(!s){try{const raw=localStorage.getItem(LS_KEY);if(raw)s=JSON.parse(raw)}catch(e){}}
+ if(!s){ /* migrasi dari branding lama "Notaku" */
+   try{const raw=localStorage.getItem(LEGACY_LS);if(raw){s=JSON.parse(raw);ui.migrated=true}}catch(e){}
+   if(!s){const old=await legacyIdbGet();if(old){s=old;ui.migrated=true}}
+   if(s)setTimeout(()=>{try{localStorage.removeItem(LEGACY_LS)}catch(e){}
+     try{indexedDB.deleteDatabase('notaku-db')}catch(e){}},2000);}
  if(s&&Array.isArray(s.notes)){s.settings=Object.assign(defaultSettings(),s.settings||{});s.profile=sanitizeProfile(s.profile);return s}
  return null;}
 function persistNow(){
@@ -989,7 +1032,7 @@ function queueOpfs(){
  ui.opfsChain=ui.opfsChain.then(opfsFlush).catch(()=>{ui.storage.opfs=false;updateStorageUI()});}
 async function opfsFlush(){
  const root=await navigator.storage.getDirectory();
- const dir=await root.getDirectoryHandle('Notaku',{create:true});
+ const dir=await root.getDirectoryHandle('Nulist',{create:true});
  const nd=await dir.getDirectoryHandle('catatan',{create:true});
  const ids=[...ui.dirty];ui.dirty.clear();
  for(const id of ids){
@@ -1003,7 +1046,9 @@ async function opfsFlush(){
  await write('folder.json',state.folders);
  await write('tag.json',state.tags);
  await write('profil.json',state.profile);
- await write('manifest.json',{app:'Notaku',versi:'1.0.0',jumlahCatatan:state.notes.length,diperbarui:new Date().toISOString()});
+ await write('manifest.json',{app:'Nulist',versi:APP_VERSION,jumlahCatatan:state.notes.length,diperbarui:new Date().toISOString()});
+ if(!ui.legacyOpfsCleaned){ui.legacyOpfsCleaned=true;
+   try{await root.removeEntry('Notaku',{recursive:true})}catch(e){}}
  ui.storage.opfs=true;updateStorageUI();}
 async function updateStorageUI(){
  const dot=$('stDot'),st=$('stStatus');
@@ -1062,12 +1107,12 @@ function seed(){
  const t4={id:'t-belanja',name:'belanja',color:'#46a758',created:now-12*D};
  const N=(o,i)=>Object.assign({id:uid(),title:'',html:'',color:'default',pattern:'none',folderId:null,tagIds:[],pinned:false,archived:false,trashed:false,trashedAt:null,created:now-i*D,updated:now-i*H,order:i},o);
  const notes=[
-  N({title:'Selamat datang di Notaku 👋',color:'yellow',folderId:f1.id,tagIds:[t1.id],pinned:true,created:now-6*D,updated:now-2*H,
+  N({title:'Selamat datang di Nulist 👋',color:'yellow',folderId:f1.id,tagIds:[t1.id],pinned:true,created:now-6*D,updated:now-2*H,
    html:'<p>Catatan ini tersimpan <b>sepenuhnya di perangkatmu</b> — tanpa akun, tanpa unggah. Setiap perubahan disimpan otomatis ke folder privat aplikasi.</p><h3>Yang bisa kamu lakukan</h3><ul><li><b>Tebal</b>, <i>miring</i>, <u>garis bawah</u>, judul H1–H6, daftar &amp; kutipan lewat tombol <b>Aa</b></li><li>Ganti <b>warna &amp; pola kertas</b> lewat ikon palet</li><li>Kelompokkan dengan <b>Folder</b> dan <b>Tag</b> dari tombol +</li><li>Buka <b>Personalisasi</b> dari avatarmu untuk mengubah nama, email, &amp; avatar</li></ul><ul class="checklist"><li data-checked="true">Buka catatan pertama</li><li data-checked="false">Coba tombol Aa di bawah</li><li data-checked="false">Ganti warna catatan ini</li><li data-checked="false">Personalisasi profilmu</li></ul><blockquote>Tekan lama sebuah kartu untuk memilih beberapa catatan sekaligus.</blockquote>'},0),
   N({title:'Belanja mingguan',color:'green',folderId:f1.id,tagIds:[t4.id],created:now-2*D,updated:now-5*H,pattern:'lined',
    html:'<ul class="checklist"><li data-checked="true">Beras 5 kg</li><li data-checked="true">Telur 1 tray</li><li data-checked="false">Sayur bayam &amp; kangkung</li><li data-checked="false">Ayam 1 ekor</li><li data-checked="false">Kopi bubuk robusta</li><li data-checked="false">Sabun cuci piring</li></ul><p><i>Budget maksimal Rp250.000 — cek promo dulu!</i></p>'},1),
   N({title:'Notulen rapat produk — Desember',color:'blue',folderId:f2.id,tagIds:[t1.id],created:now-3*D,updated:now-9*H,
-   html:'<h3>Keputusan</h3><ul><li><b>Rilis v1.0</b> dijadwalkan pekan ketiga Desember</li><li>Mode gelap jadi <u>fitur wajib</u>, bukan opsional</li><li>Penyimpanan offline penuh — tanpa dependensi server</li></ul><h4>Tindak lanjut</h4><p>Hisefas menyiapkan prototipe editor; tim QA menyusun skenario uji offline di Android.</p><p><i>Rapat berikutnya: Senin, 09.30 WIB.</i></p>'},2),
+   html:'<h3>Keputusan</h3><ul><li><b>Rilis v1.1</b> dijadwalkan pekan ketiga Desember</li><li>Mode gelap jadi <u>fitur wajib</u>, bukan opsional</li><li>Penyimpanan offline penuh — tanpa dependensi server</li></ul><h4>Tindak lanjut</h4><p>Hisefas menyiapkan prototipe editor; tim QA menyusun skenario uji offline di Android.</p><p><i>Rapat berikutnya: Senin, 09.30 WIB.</i></p>'},2),
   N({title:'Ide aplikasi: pelacak kebiasaan',color:'purple',folderId:f3.id,tagIds:[t2.id],created:now-4*D,updated:now-26*H,
    html:'<p>Konsep: <b>rantai kebiasaan</b> yang tidak boleh putus. Semakin panjang rantai, semakin besar pohon yang tumbuh di layar.</p><ol><li>Mode fokus 25 menit dengan suara hujan</li><li>Statistik mingguan berbentuk hutan</li><li>Widget layar utama Android</li></ol><p><code>nama sementara: Tumbuh</code></p>'},3),
   N({title:'Resep nasi goreng kampung',color:'orange',folderId:f1.id,tagIds:[t3.id],created:now-7*D,updated:now-2*D,pattern:'grid',
@@ -1076,8 +1121,8 @@ function seed(){
    html:'<h4>Itinerary 3 hari</h4><ul><li><b>Hari 1:</b> Malioboro — Tugu — gudeg Wijilan</li><li><b>Hari 2:</b> Sunrise Punthuk Setumbu, lanjut Borobudur</li><li><b>Hari 3:</b> Pantai Parangtritis &amp; kopi klotok</li></ul><ul class="checklist"><li data-checked="true">Pesan tiket kereta</li><li data-checked="false">Booking penginapan</li><li data-checked="false">Sewa motor</li></ul>'},5),
   N({title:'Kutipan penyemangat',color:'pink',tagIds:[t2.id],created:now-9*D,updated:now-4*D,
    html:'<blockquote>“Tidak perlu hebat untuk memulai, tapi kamu harus memulai untuk menjadi hebat.”</blockquote><p><i>— Zig Ziglar</i></p>'},6),
-  N({title:'Checklist rilis v1.0',color:'default',folderId:f2.id,tagIds:[t1.id],created:now-1*D,updated:now-40*60000,
-   html:'<h4>Sebelum rilis</h4><ul class="checklist"><li data-checked="true">Uji offline di pesawat (airplane mode)</li><li data-checked="true">Tema gelap &amp; terang konsisten</li><li data-checked="true">Ekspor / impor cadangan JSON</li><li data-checked="false">Uji keyboard Android di editor</li><li data-checked="false">Ikon &amp; splash layar utama</li></ul>'},7),
+  N({title:'Checklist rilis v1.1',color:'default',folderId:f2.id,tagIds:[t1.id],created:now-1*D,updated:now-40*60000,
+   html:'<h4>Sebelum rilis</h4><ul class="checklist"><li data-checked="true">Uji offline di pesawat (airplane mode)</li><li data-checked="true">Tema gelap &amp; terang konsisten</li><li data-checked="true">Ekspor / impor cadangan JSON</li><li data-checked="true">Rebranding menjadi Nulist</li><li data-checked="false">Uji keyboard Android di editor</li></ul>'},7),
   N({title:'Kontak penting',color:'coral',folderId:f1.id,tagIds:[t1.id],created:now-12*D,updated:now-5*D,
    html:'<ul><li><b>Listrik PLN:</b> 123</li><li><b>Ambulans:</b> 119</li><li><b>Pemadam kebakaran:</b> 113</li><li><b>BPJS:</b> 165</li></ul><p><u>Jangan dihapus</u> — tempel juga di pintu kulkas.</p>'},8),
   N({title:'Anggaran Desember',color:'brown',folderId:f1.id,tagIds:[t3.id],created:now-8*D,updated:now-6*D,pattern:'lined',
@@ -1090,7 +1135,7 @@ function seed(){
    html:'<p>angka uji 123 — boleh dihapus permanen.</p>'},12)];
  return{notes,folders:[f1,f2,f3],tags:[t1,t2,t3,t4],settings:defaultSettings(),profile:defaultProfile()};}
 
-/* ================= NAV RIWAYAT ================= */
+/* ================= NAV RIWAYAT (tombol Back Android native) ================= */
 const Nav={stack:[],
  push(t,close){const ex=this.stack.find(s=>s.t===t);if(ex){ex.close=close;return}
    this.stack.push({t,close});try{history.pushState({nk:this.stack.length},'')}catch(e){}},
@@ -1116,9 +1161,10 @@ function withUndo(label,mutate){
  const snap={notes:clone(state.notes),folders:clone(state.folders),tags:clone(state.tags),profile:clone(state.profile)};
  mutate();persistNow();renderAll();
  snack(label,{action:'Urungkan',onAction:()=>{state.notes=snap.notes;state.folders=snap.folders;state.tags=snap.tags;state.profile=snap.profile;
-   ui.sel.clear();persistNow();renderAll();refreshAvatars();if(ui.profileOpen)fillProfile();snack('Perubahan diurungkan')}});}
+   resetSel();persistNow();renderAll();refreshAvatars();if(ui.profileOpen)fillProfile();snack('Perubahan diurungkan')}});}
 
 /* ================= OPERASI DATA ================= */
+function resetSel(){ui.sel.clear();Nav.remove('sel')}
 function createNote(){
  const minOrder=state.notes.reduce((m,n)=>Math.min(m,n.order),0);
  const n={id:uid(),title:'',html:'',color:'default',pattern:'none',
@@ -1127,13 +1173,13 @@ function createNote(){
   pinned:false,archived:false,trashed:false,trashedAt:null,created:Date.now(),updated:Date.now(),order:minOrder-1};
  state.notes.unshift(n);markDirty(n.id);persistNow();return n;}
 function trashNotes(ids){withUndo(ids.length>1?`${ids.length} catatan dipindah ke Sampah`:'Catatan dipindah ke Sampah',()=>{
- ids.forEach(id=>{const n=getNote(id);if(n){n.trashed=true;n.trashedAt=Date.now();n.pinned=false;touch(n)}});ui.sel.clear();});}
+ ids.forEach(id=>{const n=getNote(id);if(n){n.trashed=true;n.trashedAt=Date.now();n.pinned=false;touch(n)}});resetSel();});}
 function restoreNotes(ids){withUndo(ids.length>1?`${ids.length} catatan dipulihkan`:'Catatan dipulihkan',()=>{
- ids.forEach(id=>{const n=getNote(id);if(n){n.trashed=false;n.trashedAt=null;n.archived=false;touch(n)}});ui.sel.clear();});}
+ ids.forEach(id=>{const n=getNote(id);if(n){n.trashed=false;n.trashedAt=null;n.archived=false;touch(n)}});resetSel();});}
 function deleteForever(ids){state.notes=state.notes.filter(n=>!ids.includes(n.id));
- ids.forEach(id=>{ui.dirty.add(id);statsCache.delete(id)});ui.sel.clear();persistNow();renderAll();}
+ ids.forEach(id=>{ui.dirty.add(id);statsCache.delete(id)});resetSel();persistNow();renderAll();}
 function archiveNotes(ids,flag){withUndo(flag?(ids.length>1?`${ids.length} catatan diarsipkan`:'Catatan diarsipkan'):'Catatan dikeluarkan dari Arsip',()=>{
- ids.forEach(id=>{const n=getNote(id);if(n){n.archived=flag;if(flag)n.pinned=false;touch(n)}});ui.sel.clear();});}
+ ids.forEach(id=>{const n=getNote(id);if(n){n.archived=flag;if(flag)n.pinned=false;touch(n)}});resetSel();});}
 function togglePin(ids){const allPinned=ids.every(id=>getNote(id)?.pinned);
  ids.forEach(id=>{const n=getNote(id);if(n){n.pinned=!allPinned;touch(n)}});
  persistNow();renderAll();vibe(8);}
@@ -1536,7 +1582,8 @@ function avatarMenu(){
    ${ui.deferredInstall?`<button class="menu-row" data-av="install" data-ripple>${I('install',19)}<span>Pasang sebagai aplikasi</span></button>`:''}
    <button class="menu-row" data-av="export" data-ripple>${I('download',19)}<span>Cadangkan data (JSON)</span></button>
    <button class="menu-row" data-av="import" data-ripple>${I('upload',19)}<span>Pulihkan dari cadangan</span></button>
-   <button class="menu-row" data-av="credits" data-ripple>${I('heart',19)}<span>Tentang & Kredit</span></button>`,
+   <button class="menu-row" data-av="credits" data-ripple>${I('heart',19)}<span>Tentang & Kredit</span></button>
+   <button class="menu-row" data-av="support" data-ripple>${I('coffee',19)}<span>Dukung Kreator ☕</span></button>`,
   onMount(pp){pp.addEventListener('click',e=>{
    const th=e.target.closest('[data-avth]');
    if(th){applyTheme(th.dataset.avth,e);$$('[data-avth]',pp).forEach(b=>b.classList.toggle('on',b===th));return}
@@ -1546,6 +1593,7 @@ function avatarMenu(){
    if(act==='export')exportAll();
    if(act==='import')$('importFile').click();
    if(act==='credits')creditsDialog();
+   if(act==='support')donateDialog();
    if(act==='install')installApp();});}});}
 
 /* ---- dialog ---- */
@@ -1603,19 +1651,33 @@ function creditsDialog(){
  openDialog({title:'Tentang & Kredit',icon:'heart',
   body:`<div class="cr-hero">
     <svg width="52" height="52" viewBox="0 0 64 64"><defs><linearGradient id="crg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd35e"/><stop offset="1" stop-color="#f2a007"/></linearGradient></defs><path d="M10 6h44a4 4 0 0 1 4 4v32L42 58H10a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="url(#crg)"/><path d="M42 58V46a4 4 0 0 1 4-4h12z" fill="#c97f04"/><rect x="16" y="18" width="30" height="4" rx="2" fill="#241a00"/><rect x="16" y="28" width="24" height="4" rx="2" fill="#241a00" opacity=".7"/><rect x="16" y="38" width="18" height="4" rx="2" fill="#241a00" opacity=".45"/></svg>
-    <div><div class="cr-name">Notaku <span class="cr-ver">v1.0.0</span></div><div class="cr-tag">Catatan offline milikmu</div></div>
+    <div><div class="cr-name">Nulist <span class="cr-ver">v${APP_VERSION}</span></div><div class="cr-tag">Catatan offline milikmu</div></div>
     <button class="cr-heart" id="crHeart" aria-label="Kirim apresiasi" title="Ketuk untuk merayakan">${I('heart',20)}</button></div>
    <p class="cr-line">Dibuat dengan penuh perhatian untuk <b>${esc(name)}</b>. Setiap catatan lahir dan tinggal di perangkat ini — tidak pernah pergi ke mana pun.</p>
+   <div class="cr-creator">
+     <div class="head">
+       <span class="uava wshadow" style="width:46px;height:46px;background:linear-gradient(140deg,#ffc371,#ff5f6d);color:#fff"><span style="font-size:17px">H</span></span>
+       <div><b>${esc(CREATOR.name)}</b><span>Kreator & Pengembang Nulist</span></div>
+     </div>
+     <a class="cr-link" href="${CREATOR.linkedin}" target="_blank" rel="noopener noreferrer">${I('linkedin',17)}<span>${esc(CREATOR.linkedinLabel)}</span><span class="go">${I('openInNew',14)}</span></a>
+     <a class="cr-link" href="mailto:${CREATOR.email}">${I('mail',17)}<span>${esc(CREATOR.email)}</span><span class="go">${I('openInNew',14)}</span></a>
+   </div>
    <div class="cr-list">
     ${row('palette','Desain antarmuka','Terinspirasi Material Design 3 · palet “Kertas Amber” yang hangat')}
     ${row('textFields','Tipografi','Roboto & font sistem Android — terasa native tanpa unduhan')}
     ${row('code','Ikonografi','Material Symbols · SVG inline, nol permintaan jaringan')}
-    ${row('storage','Mesin penyimpanan','IndexedDB + localStorage + folder privat OPFS /Notaku')}
+    ${row('storage','Mesin penyimpanan','IndexedDB + localStorage + folder privat OPFS /Nulist')}
     ${row('shield','Privasi','100% offline · tanpa akun, tanpa server, tanpa pelacakan')}
     ${row('star','Arsitektur','Satu file HTML5 · tanpa dependensi eksternal apa pun')}
    </div>
+   <button class="cr-support" id="crSupport" data-ripple>
+     <span class="cup">${I('coffee',20)}</span>
+     <span class="tt"><b>Dukung / Donasi</b><span>Traktir Hisefas kopi via Saweria ☕</span></span>
+     ${I('chevRight',19)}
+   </button>
    <div class="cr-foot">${I('coffee',15)}Dibuat dengan ♥, kopi, dan keyakinan bahwa catatanmu adalah milikmu.</div>`,
-  actions:[{label:'Tutup',kind:'filled'}],
+  actions:[{label:'Tutup',kind:'text'},
+   {label:'Dukung ♥',kind:'filled',onClick:()=>{donateDialog();return true}}],
   onMount(d){
    const h=d.querySelector('#crHeart');
    h.addEventListener('click',()=>{
@@ -1626,7 +1688,23 @@ function creditsDialog(){
        const ang=(i/8)*Math.PI*2;
        s.style.setProperty('--dx',Math.cos(ang)*46+'px');
        s.style.setProperty('--dy',Math.sin(ang)*46+'px');
-       h.appendChild(s);setTimeout(()=>s.remove(),820);}});}});}
+       h.appendChild(s);setTimeout(()=>s.remove(),820);}});
+   d.querySelector('#crSupport').addEventListener('click',()=>donateDialog());}});}
+function donateDialog(){
+ openDialog({title:'Dukung Kreator',icon:'coffee',
+  body:`<div class="dn-hero">
+     <span class="dn-cup">${I('coffee',34)}</span>
+     <b>Traktir ${esc(CREATOR.name)} secangkir kopi ☕</b>
+     <p>Nulist gratis, offline, dan tanpa iklan. Dukunganmu membantu pengembangan fitur-fitur baru terus mengalir.</p>
+   </div>
+   <a class="dn-link" href="${SUPPORT_URL}" target="_blank" rel="noopener noreferrer">${I('heart',16)}<span>${SUPPORT_URL}</span><span class="go">${I('openInNew',15)}</span></a>
+   <div class="dn-note">Tautan terbuka di browser (perlu internet hanya untuk halaman donasi). Aplikasi Nulist sendiri tetap 100% offline — donasi sepenuhnya sukarela. 💛</div>`,
+  actions:[
+   {label:'Kembali',kind:'text',left:true,onClick:()=>{creditsDialog();return true}},
+   {label:'Salin link',kind:'text',onClick:()=>{copyText(SUPPORT_URL);return true}},
+   {label:'Buka Saweria',kind:'filled',onClick:()=>{
+     try{window.open(SUPPORT_URL,'_blank','noopener')}catch(e){}
+     vibe(8);return true}}]});}
 function linkDialog(){
  const hadRange=ui.savedRange;
  openDialog({title:'Sisipkan tautan',icon:'link',
@@ -1651,9 +1729,8 @@ function linkDialog(){
 const edBody=$('edBody'),edTitle=$('edTitle');
 function openEditor(id,opt={}){
  if(ui.editing!=null)closeEditor(true);
- if(ui.profileOpen)closeProfile(true);
+ closeOverlay(false);resetSel();closeFab(false);
  const n=getNote(id);if(!n)return;
- clearSel();closeFab(true);
  ui.editing=id;ui.editingNew=!!opt.isNew;ui.savedRange=null;
  edTitle.value=n.title||'';
  edBody.innerHTML=sanitizeHtml(n.html||'');
@@ -1910,10 +1987,10 @@ document.addEventListener('selectionchange',()=>{
  if(n.nodeType===3)n=n.parentElement;
  if(edBody.contains(n)){ui.savedRange=sel.getRangeAt(0).cloneRange();updateFmtStates()}});
 
-/* ================= HALAMAN PERSONALISASI ================= */
+/* ================= PERSONALISASI ================= */
 function openProfile(){
- if(ui.editing!=null)closeEditor(true);
- closeOverlay(false);closeDrawer(true);closeFab(true);clearSel();
+ if(ui.editing!=null)closeEditor(false);
+ closeOverlay(false);closeDrawer(false);closeFab(false);resetSel();
  ui.profileOpen=true;
  fillProfile();
  setPfStatus('saved');
@@ -1970,7 +2047,7 @@ const commitProfile=debounce(()=>{persistNow();setPfStatus('saved')},500);
 function profileChanged(){
  P().updatedAt=Date.now();
  setPfStatus('saving');
- refreshAvatars();renderProfileHero();
+ refreshAvatars();
  commitProfile();}
 $('inpName').addEventListener('input',e=>{P().name=e.target.value.slice(0,40);profileChanged()});
 $('inpBio').addEventListener('input',e=>{P().bio=e.target.value.slice(0,90);profileChanged()});
@@ -1978,7 +2055,6 @@ $('inpEmail').addEventListener('input',e=>{
  const v=e.target.value.trim().slice(0,80);P().email=v;
  const bad=v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
  $('emailHint').textContent=bad?'Format email tampak belum lengkap — tetap disimpan lokal.':'';
- e.target.classList.toggle('err',false);
  profileChanged();});
 $('pfBack').onclick=()=>closeProfile(false);
 $('pfScrim').onclick=()=>closeProfile(false);
@@ -1996,7 +2072,6 @@ $('pfReset').onclick=()=>{
    persistNow();fillProfile();refreshAvatars();
    snack('Personalisasi dikembalikan ke bawaan',{action:'Urungkan',onAction:()=>{
      state.profile=old;persistNow();if(ui.profileOpen)fillProfile();refreshAvatars();snack('Profil dipulihkan')}});}});};
-/* ---- avatar sheet ---- */
 function avatarSheet(){
  const a=P().avatar;
  const tab=a.type==='photo'?'photo':a.type==='emoji'?'emoji':'color';
@@ -2069,8 +2144,9 @@ function toggleSel(id){
  renderAll();}
 function clearSel(fromPop=false){
  if(!ui.sel.size&&!document.body.classList.contains('selecting'))return;
- ui.sel.clear();closeOverlay(false);renderAll();
- if(!fromPop)Nav.remove('sel');}
+ closeOverlay(false);
+ if(fromPop)ui.sel.clear();else resetSel();
+ renderAll();}
 $('btnSelClose').onclick=()=>clearSel(false);
 $('btnSelAll').onclick=()=>{
  const vis=visibleNotes();
@@ -2191,7 +2267,7 @@ $('fabDial').addEventListener('click',e=>{
  if(kind==='folder')folderDialog(null);
  if(kind==='tag')tagDialog(null);});
 function setView(v){
- ui.view=v;ui.sel.clear();closeOverlay(false);
+ ui.view=v;resetSel();closeOverlay(false);
  renderAll();window.scrollTo({top:0,behavior:'smooth'});}
 function openDrawer(){
  ui.drawerOpen=true;
@@ -2217,14 +2293,15 @@ $('drawer').addEventListener('click',e=>{
  const nav=e.target.closest('[data-nav]');
  if(nav){closeDrawer(false);setView(nav.dataset.nav);return}
  const df=e.target.closest('[data-dfolder]');
- if(df){closeDrawer(false);ui.view='notes';S().tab='folder';S().filterFolder=df.dataset.dfolder;persistSoon();ui.sel.clear();renderAll();window.scrollTo({top:0});return}
+ if(df){closeDrawer(false);ui.view='notes';S().tab='folder';S().filterFolder=df.dataset.dfolder;persistSoon();resetSel();renderAll();window.scrollTo({top:0});return}
  const dt=e.target.closest('[data-dtag]');
- if(dt){closeDrawer(false);ui.view='notes';S().tab='tag';S().filterTag=dt.dataset.dtag;persistSoon();ui.sel.clear();renderAll();window.scrollTo({top:0});return}
+ if(dt){closeDrawer(false);ui.view='notes';S().tab='tag';S().filterTag=dt.dataset.dtag;persistSoon();resetSel();renderAll();window.scrollTo({top:0});return}
  const th=e.target.closest('[data-th]');
  if(th){applyTheme(th.dataset.th,e);return}});
 $('dwAddFolder').onclick=()=>folderDialog(null);
 $('dwAddTag').onclick=()=>tagDialog(null);
 $('btnAbout').onclick=()=>{closeDrawer(false);creditsDialog()};
+$('btnSupport').onclick=()=>{closeDrawer(false);donateDialog()};
 $('btnExport').onclick=exportAll;
 $('btnImport').onclick=()=>$('importFile').click();
 $('btnInstall').onclick=installApp;
@@ -2235,14 +2312,14 @@ $('btnEmptyTrash').onclick=()=>{
  confirmDialog({title:'Kosongkan Sampah?',text:`${ids.length} catatan akan dihapus permanen dari perangkat. Tindakan ini tidak dapat diurungkan.`,
   confirmLabel:'Kosongkan',onConfirm:()=>{deleteForever(ids);snack('Sampah dikosongkan')}});};
 $$('.tab').forEach(t=>t.onclick=()=>{
- S().tab=t.dataset.tab;ui.sel.clear();persistSoon();renderAll();});
+ S().tab=t.dataset.tab;resetSel();persistSoon();renderAll();});
 $('chipsRow').addEventListener('click',e=>{
  if(e.target.closest('[data-chip-newfolder]')){folderDialog(null);return}
  if(e.target.closest('[data-chip-newtag]')){tagDialog(null);return}
  const f=e.target.closest('[data-chip-folder]');
- if(f){S().filterFolder=f.dataset.chipFolder||null;ui.sel.clear();persistSoon();renderAll();return}
+ if(f){S().filterFolder=f.dataset.chipFolder||null;resetSel();persistSoon();renderAll();return}
  const t=e.target.closest('[data-chip-tag]');
- if(t){S().filterTag=t.dataset.chipTag||null;ui.sel.clear();persistSoon();renderAll();}});
+ if(t){S().filterTag=t.dataset.chipTag||null;resetSel();persistSoon();renderAll();}});
 $('btnSort').onclick=sortMenu;
 $('btnTheme').onclick=e=>applyTheme(resolvedTheme()==='dark'?'light':'dark',e);
 $('btnLayout').onclick=()=>{S().layout=S().layout==='grid'?'list':'grid';persistSoon();renderAll()};
@@ -2262,9 +2339,9 @@ const slug=s=>(s||'catatan').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^
 function stamp(){const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')}
 function exportAll(){
  S().lastBackupAt=Date.now();
- const data={app:'notaku',version:1,exportedAt:new Date().toISOString(),notes:state.notes,folders:state.folders,tags:state.tags,settings:state.settings,profile:state.profile};
+ const data={app:'nulist',version:1,exportedAt:new Date().toISOString(),notes:state.notes,folders:state.folders,tags:state.tags,settings:state.settings,profile:state.profile};
  persistNow();
- download(`notaku-cadangan-${stamp()}.json`,new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ download(`nulist-cadangan-${stamp()}.json`,new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
  if(ui.profileOpen)renderBackupLine();
  snack(`Cadangan diunduh · ${state.notes.length} catatan + profil`);}
 function htmlToLines(html){
@@ -2289,7 +2366,7 @@ function htmlToLines(html){
  return out.join('').replace(/\n{3,}/g,'\n\n').trim();}
 function exportNoteTxt(id){
  const n=getNote(id);if(!n)return;
- const txt=(n.title||'Tanpa judul')+'\n\n'+htmlToLines(n.html)+`\n\n— ${statsOf(n).w} kata · diekspor dari Notaku ${fullFmt.format(new Date())}`;
+ const txt=(n.title||'Tanpa judul')+'\n\n'+htmlToLines(n.html)+`\n\n— ${statsOf(n).w} kata · diekspor dari Nulist ${fullFmt.format(new Date())}`;
  download(slug(n.title)+'.txt',new Blob([txt],{type:'text/plain;charset=utf-8'}));
  snack('Catatan diekspor sebagai .txt');}
 function exportNoteHtml(id){
@@ -2309,7 +2386,7 @@ function exportNoteHtml(id){
  blockquote{border-left:3px solid currentColor;padding:6px 14px;margin:10px 0;opacity:.85}
  code{font-family:monospace;background:rgba(127,127,127,.15);padding:2px 6px;border-radius:5px}
  hr{border:0;border-top:2px solid rgba(127,127,127,.3)}a{color:inherit}
- </style></head><body><div class="note"><h1 class="t">${esc(n.title||'Tanpa judul')}</h1><div class="meta">${statsOf(n).w} kata · ${statsOf(n).c} karakter · Diedit ${relFull(n.updated)} · Notaku</div>${sanitizeHtml(n.html)}</div></body></html>`;
+ </style></head><body><div class="note"><h1 class="t">${esc(n.title||'Tanpa judul')}</h1><div class="meta">${statsOf(n).w} kata · ${statsOf(n).c} karakter · Diedit ${relFull(n.updated)} · Nulist</div>${sanitizeHtml(n.html)}</div></body></html>`;
  download(slug(n.title)+'.html',new Blob([doc],{type:'text/html;charset=utf-8'}));
  snack('Catatan diekspor sebagai .html');}
 $('importFile').addEventListener('change',async e=>{
@@ -2336,11 +2413,11 @@ $('importFile').addEventListener('change',async e=>{
        state.notes=inc.notes;state.folders=inc.folders;state.tags=inc.tags;
        if(inc.profile)state.profile=inc.profile;
        statsCache.clear();state.notes.forEach(n=>markDirty(n.id));
-       ui.sel.clear();persistNow();renderAll();refreshAvatars();
+       resetSel();persistNow();renderAll();refreshAvatars();
        if(ui.profileOpen)fillProfile();
        closeDrawer(false);
        snack(`Data diganti · ${inc.notes.length} catatan dipulihkan`);return false}}]});
- }catch(err){snack('File cadangan tidak valid — pilih file JSON dari Notaku')}});
+ }catch(err){snack('File cadangan tidak valid — pilih file JSON dari Nulist')}});
 function mergeImport(inc){
  const fMap={},tMap={};
  inc.folders.forEach(f=>{
@@ -2359,12 +2436,12 @@ function mergeImport(inc){
    if(!ex){state.notes.push(n);added++}
    else if(n.updated>ex.updated){Object.assign(ex,n);updated++}
    markDirty(n.id);});
- statsCache.clear();ui.sel.clear();persistNow();renderAll();closeDrawer(false);
+ statsCache.clear();resetSel();persistNow();renderAll();closeDrawer(false);
  snack(`Cadangan digabung · ${added} baru, ${updated} diperbarui`);}
 
 /* ================= PWA ================= */
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();ui.deferredInstall=e;renderDrawer()});
-window.addEventListener('appinstalled',()=>{ui.deferredInstall=null;renderDrawer();snack('Notaku terpasang di layar utama 🎉')});
+window.addEventListener('appinstalled',()=>{ui.deferredInstall=null;renderDrawer();snack('Nulist terpasang di layar utama 🎉')});
 async function installApp(){
  closeDrawer(false);
  if(!ui.deferredInstall){creditsDialog();return}
@@ -2458,6 +2535,7 @@ async function init(){
  $('splash').classList.add('done');
  renderAll(true);
  setTimeout(()=>{const sp=$('splash');sp&&sp.remove()},560);
+ if(ui.migrated)snack('Data dari Notaku berhasil dimigrasikan ke Nulist ✓',{duration:5000});
  if(old.length)snack(`${old.length} catatan kedaluwarsa dihapus otomatis dari Sampah`);
  if(!S().coached){setTimeout(()=>{$('coach').classList.remove('hidden');
    setTimeout(()=>$('coach').classList.add('hidden'),6500)},700);}}
